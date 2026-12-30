@@ -1,0 +1,8 @@
+# Runtime datasets and generated retrieval indexes are not deployed with serverless functions.
+data/
+results/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/
