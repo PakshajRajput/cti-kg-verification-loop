@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: cti-kg-verification-worker
+    runtime: python
+    region: singapore
+    plan: 1c-2g
+    branch: main
+    buildCommand: pip install -r requirements-worker.txt
+    startCommand: python scripts/start_worker.py
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    disk:
+      name: cti-kg-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: HF_HOME
+        value: /var/data/huggingface
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile
+      - key: PRIMARY_MODEL
+        value: llama-3.3-70b-versatile
+      - key: FALLBACK_MODEL
+        value: llama-3.1-8b-instant
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: RERANKER_MODEL
+        value: cross-encoder/ms-marco-MiniLM-L-6-v2
+      - key: GROQ_API_KEY
+        sync: false
