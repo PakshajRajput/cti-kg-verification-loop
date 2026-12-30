@@ -105,7 +105,7 @@ async def lifespan(app: FastAPI):
         _state.baseline_runner = PipelineRunner.build(baseline_config, train_reports)
 
         # Connect to NetworkX
-        _state.kg_writer = NetworkXWriter("data/kg.json")
+        _state.kg_writer = NetworkXWriter(DATA_DIR / "kg.json")
         try:
             _state.kg_writer.connect()
         except Exception as e:
